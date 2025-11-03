@@ -39,3 +39,11 @@ func Test_NewCampaign_CreatedOn_MusTBeNow(t *testing.T) {
 
 	assert.Greater(campaign.CreatedOn, now) //verificando se a hora de agora e maior
 }
+
+func Test_NewCampaign_CreatedOn_MusTValidateName(t *testing.T) {
+	assert := assert.New(t)
+
+	_, err := NewCampaign("", content, contacts)
+
+	assert.Equal("name is required", err.Error()) //verificando se a hora de agora e maior
+}
