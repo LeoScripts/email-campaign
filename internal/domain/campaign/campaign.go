@@ -18,7 +18,7 @@ type Campaign struct {
 	Contacts  []Contact
 }
 
-func NewCampaign(name, content string, emails []string) *Campaign {
+func NewCampaign(name, content string, emails []string) (*Campaign, error) {
 	contacts := make([]Contact, len(emails))
 	for i, email := range emails {
 		contacts[i].Email = email
@@ -30,5 +30,5 @@ func NewCampaign(name, content string, emails []string) *Campaign {
 		Content:   content,
 		CreatedOn: time.Now(),
 		Contacts:  contacts,
-	}
+	}, nil
 }
