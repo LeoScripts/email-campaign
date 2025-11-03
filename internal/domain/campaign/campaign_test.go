@@ -2,6 +2,7 @@ package campaign
 
 import (
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -28,4 +29,16 @@ func Test_NewCampaign_ID_Is_NotNill(t *testing.T) {
 	campaign := NewCampaign(name, content, contacts)
 
 	assert.NotNil(campaign.ID)
+}
+
+func Test_NewCampaign_CreatedOn_Is_NotNill(t *testing.T) {
+	assert := assert.New(t)
+	name := "Campaign X"
+	content := "Body"
+	contacts := []string{"email1@mail.com", "email2@mail.com"}
+	now := time.Now().Add(-time.Minute) //para validar hora de criação
+
+	campaign := NewCampaign(name, content, contacts)
+
+	assert.Greater(campaign.CreatedOn, now) //verificando se a hora de agora e maior
 }
