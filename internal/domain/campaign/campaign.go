@@ -22,6 +22,8 @@ type Campaign struct {
 func NewCampaign(name, content string, emails []string) (*Campaign, error) {
 	if name == "" {
 		return nil, errors.New("name is required")
+	} else if content == "" {
+		return nil, errors.New("content is required")
 	}
 
 	contacts := make([]Contact, len(emails))
