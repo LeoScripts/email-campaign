@@ -2,6 +2,7 @@ package campaign
 
 import (
 	"email-campaign/internal/contract"
+	internalerrors "email-campaign/internal/internal-errors"
 )
 
 type Service struct {
@@ -13,9 +14,13 @@ func (s *Service) Create(newCampaign contract.NewCampaign) (string, error) {
 	if err != nil {
 		return "", err
 	}
+
 	err = s.Repository.Save(campaign)
+	// erro de infra nunca deve ser
+	// devolvido para o cliente
+	// apenas uma mensagem com fizemos aqui
 	if err != nil {
-		return "", err
+		return "", internalerrors.ErrInternal
 	}
 
 	return campaign.ID, nil

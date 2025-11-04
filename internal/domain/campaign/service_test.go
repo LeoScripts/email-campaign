@@ -2,6 +2,7 @@ package campaign
 
 import (
 	"email-campaign/internal/contract"
+	internalerrors "email-campaign/internal/internal-errors"
 	"errors"
 	"testing"
 
@@ -80,5 +81,5 @@ func Test_Create_ValidateRepositorySave(t *testing.T) {
 
 	_, err := service.Create(newCampaign)
 
-	assert.Equal("error to save on database", err.Error())
+	assert.True(errors.Is(internalerrors.ErrInternal, err))
 }
