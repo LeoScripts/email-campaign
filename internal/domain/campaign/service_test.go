@@ -40,6 +40,20 @@ func Test_Create_Campaign(t *testing.T) {
 	assert.Nil(err)
 }
 
+func Test_Create_ValidateDomainError(t *testing.T) {
+	assert := assert.New(t)
+	newCampaign.Name = ""
+
+	repositoryMock := new(repositoryMock)
+	service := Service{Repository: repositoryMock}
+	repositoryMock.On("Save", mock.AnythingOfType("*campaign.Campaign")).Return(nil)
+
+	_, err := service.Create(newCampaign)
+
+	assert.NotNil(err)
+	assert.Equal("name is required", err.Error())
+}
+
 func Test_Create_SaveCampaign(t *testing.T) {
 	repositoryMock := new(repositoryMock)
 	repositoryMock.On("Save", mock.MatchedBy(func(campaign *Campaign) bool {
