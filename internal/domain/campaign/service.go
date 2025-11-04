@@ -13,7 +13,10 @@ func (s *Service) Create(newCampaign contract.NewCampaign) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	s.Repository.Save(campaign)
+	err = s.Repository.Save(campaign)
+	if err != nil {
+		return "", err
+	}
 
 	return campaign.ID, nil
 }
