@@ -12,6 +12,7 @@ var (
 	name     = "Campaign X"
 	content  = "Body content"
 	contacts = []string{"email1@mail.com", "email2@mail.com"}
+	fake     = faker.New()
 )
 
 func Test_NewCampaign_Create(t *testing.T) {
@@ -51,8 +52,6 @@ func Test_NewCampaign_CreatedOn_MusTValidateNameMin(t *testing.T) {
 
 func Test_NewCampaign_CreatedOn_MusTValidateNameMax(t *testing.T) {
 	assert := assert.New(t)
-
-	fake := faker.New()
 
 	_, err := NewCampaign(fake.Lorem().Text(25), content, contacts)
 
