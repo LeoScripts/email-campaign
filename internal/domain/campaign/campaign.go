@@ -1,6 +1,7 @@
 package campaign
 
 import (
+	internalerrors "email-campaign/internal/internal-errors"
 	"time"
 
 	"github.com/rs/xid"
@@ -15,7 +16,7 @@ type Campaign struct {
 	Name      string    `validate:"min=5,max=24"`
 	CreatedOn time.Time `validate:"required"`
 	Content   string    `validate:"min=5,max=1024"`
-	Contacts  []Contact `validate:"min=1"`
+	Contacts  []Contact `validate:"min=1,dive"` //"dive" e para validar um struc dentro de outra
 }
 
 func NewCampaign(name, content string, emails []string) (*Campaign, error) {
@@ -24,11 +25,18 @@ func NewCampaign(name, content string, emails []string) (*Campaign, error) {
 		contacts[i].Email = email
 	}
 
-	return &Campaign{
+	campaign := &Campaign{
 		ID:        xid.New().String(),
 		Name:      name,
 		Content:   content,
 		CreatedOn: time.Now(),
 		Contacts:  contacts,
-	}, nil
+	}
+
+	err := internalerrors.ValidateStruct(campaign)
+	if err == nil {
+		return campaign, nil
+	}
+
+	return nil, err
 }
