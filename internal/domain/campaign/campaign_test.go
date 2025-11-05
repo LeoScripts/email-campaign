@@ -66,6 +66,14 @@ func Test_NewCampaign_CreatedOn_MusTValidateContentMin(t *testing.T) {
 	assert.Equal("content is required with min: 5", err.Error())
 }
 
+func Test_NewCampaign_CreatedOn_MusTValidateContentMax(t *testing.T) {
+	assert := assert.New(t)
+
+	_, err := NewCampaign(name, fake.Lorem().Text(1040), contacts)
+
+	assert.Equal("content is required with max: 1024", err.Error())
+}
+
 func Test_NewCampaign_CreatedOn_MusTValidateContacts(t *testing.T) {
 	assert := assert.New(t)
 
