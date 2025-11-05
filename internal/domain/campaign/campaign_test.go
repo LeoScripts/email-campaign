@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jaswdr/faker"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -51,7 +52,9 @@ func Test_NewCampaign_CreatedOn_MusTValidateNameMin(t *testing.T) {
 func Test_NewCampaign_CreatedOn_MusTValidateNameMax(t *testing.T) {
 	assert := assert.New(t)
 
-	_, err := NewCampaign("123456789A123456789B12345", content, contacts)
+	fake := faker.New()
+
+	_, err := NewCampaign(fake.Lorem().Text(25), content, contacts)
 
 	assert.Equal("name is required with max: 24", err.Error())
 }
