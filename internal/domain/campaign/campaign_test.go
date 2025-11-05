@@ -9,7 +9,7 @@ import (
 
 var (
 	name     = "Campaign X"
-	content  = "Body"
+	content  = "Body content"
 	contacts = []string{"email1@mail.com", "email2@mail.com"}
 )
 
@@ -40,13 +40,14 @@ func Test_NewCampaign_CreatedOn_MusTBeNow(t *testing.T) {
 	assert.Greater(campaign.CreatedOn, now) //verificando se a hora de agora e maior
 }
 
-func Test_NewCampaign_CreatedOn_MusTValidateName(t *testing.T) {
+func Test_NewCampaign_CreatedOn_MusTValidateNameMin(t *testing.T) {
 	assert := assert.New(t)
 
 	_, err := NewCampaign("", content, contacts)
 
-	assert.Equal("name is required", err.Error())
+	assert.Equal("name is required with min: 5", err.Error())
 }
+
 func Test_NewCampaign_CreatedOn_MusTValidateContent(t *testing.T) {
 	assert := assert.New(t)
 
