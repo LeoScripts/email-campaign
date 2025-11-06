@@ -81,3 +81,11 @@ func Test_NewCampaign_CreatedOn_MusTValidateContactsMin(t *testing.T) {
 
 	assert.Equal("contacts is required with min: 1", err.Error())
 }
+
+func Test_NewCampaign_CreatedOn_MusTValidateContact(t *testing.T) {
+	assert := assert.New(t)
+
+	_, err := NewCampaign(name, content, []string{"email_invalid"})
+
+	assert.Equal("email is invalid", err.Error())
+}

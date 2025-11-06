@@ -28,7 +28,7 @@ func ValidateStruct(obj any) error {
 	case "max":
 		return errors.New(field + " is required with max: " + validationError.Param())
 	case "email":
-		return errors.New(field + " is invalid ")
+		return errors.New(field + " is invalid")
 	}
 
 	return nil
