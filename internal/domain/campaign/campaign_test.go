@@ -21,7 +21,7 @@ func Test_NewCampaign_Create(t *testing.T) {
 	campaign, _ := NewCampaign(name, content, contacts)
 
 	assert.Equal(campaign.Name, "Campaign X")
-	assert.Equal(campaign.Content, "Body")
+	assert.Equal(campaign.Content, "Body content")
 	assert.Equal(len(campaign.Contacts), len(contacts))
 }
 
