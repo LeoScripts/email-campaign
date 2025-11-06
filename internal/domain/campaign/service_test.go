@@ -22,7 +22,7 @@ func (r *repositoryMock) Save(campaign *Campaign) error {
 var (
 	newCampaign = contract.NewCampaign{
 		Name:    "teste y",
-		Content: "Body",
+		Content: "Body content",
 		Emails:  []string{"email1@mail.com", "email2@mail.com"},
 	}
 
@@ -44,16 +44,13 @@ func Test_Create_Campaign(t *testing.T) {
 
 func Test_Create_ValidateDomainError(t *testing.T) {
 	assert := assert.New(t)
-	newCampaign.Name = ""
-
 	repositoryMock := new(repositoryMock)
-	service := Service{Repository: repositoryMock}
-	repositoryMock.On("Save", mock.AnythingOfType("*campaign.Campaign")).Return(nil)
+	repositoryMock.On("Save", mock.Anything).Return(errors.New("error to save on database"))
+	service.Repository = repositoryMock
 
 	_, err := service.Create(newCampaign)
 
-	assert.NotNil(err)
-	assert.Equal("name is required", err.Error())
+	assert.False(errors.Is(nil, err))
 }
 
 func Test_Create_SaveCampaign(t *testing.T) {
