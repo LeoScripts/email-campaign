@@ -29,6 +29,7 @@ func main() {
 	}
 
 	r.Post("/campaigns", handler.CampaignPost)
+	r.Get("/campaigns", handler.CampaignGet)
 
 	if err := http.ListenAndServe(":7777", r); err != nil {
 		log.Fatalf("fail server run: %v", err)
