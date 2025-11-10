@@ -28,7 +28,7 @@ func main() {
 		CampaignService: campaignService,
 	}
 
-	r.Post("/campaigns", handler.CampaignPost)
+	r.Post("/campaigns", endpoints.HandlerError(handler.CampaignPost))
 	r.Get("/campaigns", handler.CampaignGet)
 
 	if err := http.ListenAndServe(":7777", r); err != nil {
