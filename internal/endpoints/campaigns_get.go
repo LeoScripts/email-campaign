@@ -5,7 +5,10 @@ import (
 )
 
 func (h *Handler) CampaignGet(w http.ResponseWriter, r *http.Request) (interface{}, int, error) {
-	campaigns, err := h.CampaignService.Repository.Get()
-	return campaigns, http.StatusOK, err
+	// campaigns, err := h.CampaignService.Repository.Get()
+	// return campaigns, http.StatusOK, err
+	//
+	// fazer depois
+	return nil, http.StatusOK, nil
 
 }

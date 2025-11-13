@@ -31,14 +31,14 @@ var (
 		Emails:  []string{"email1@mail.com", "email2@mail.com"},
 	}
 
-	service = Service{}
+	service = ServiceImp{}
 )
 
 func Test_Create_Campaign(t *testing.T) {
 	assert := assert.New(t)
 
 	repositoryMock := new(repositoryMock)
-	service := Service{Repository: repositoryMock}
+	service := ServiceImp{Repository: repositoryMock}
 	repositoryMock.On("Save", mock.AnythingOfType("*campaign.Campaign")).Return(nil)
 
 	id, err := service.Create(newCampaign)
