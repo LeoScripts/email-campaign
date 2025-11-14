@@ -89,3 +89,11 @@ func Test_NewCampaign_CreatedOn_MusTValidateContact(t *testing.T) {
 
 	assert.Equal("email is invalid", err.Error())
 }
+
+func Test_NewCampaign_CreatedOn_MusTStatusStartWithPending(t *testing.T) {
+	assert := assert.New(t)
+
+	campaign, _ := NewCampaign(name, content, []string{"email1@mail.com"})
+
+	assert.Equal("Pending", campaign.Status)
+}
