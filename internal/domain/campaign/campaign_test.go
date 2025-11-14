@@ -95,5 +95,5 @@ func Test_NewCampaign_CreatedOn_MusTStatusStartWithPending(t *testing.T) {
 
 	campaign, _ := NewCampaign(name, content, []string{"email1@mail.com"})
 
-	assert.Equal("Pending", campaign.Status)
+	assert.Equal(Pending, campaign.Status)
 }

@@ -7,6 +7,12 @@ import (
 	"github.com/rs/xid"
 )
 
+const (
+	Pending = "Pending"
+	Started = "Started"
+	Done    = "Done"
+)
+
 type Contact struct {
 	Email string `validate:"email"`
 }
@@ -32,7 +38,7 @@ func NewCampaign(name, content string, emails []string) (*Campaign, error) {
 		Content:   content,
 		CreatedOn: time.Now(),
 		Contacts:  contacts,
-		Status:    "Pending",
+		Status:    Pending,
 	}
 
 	err := internalerrors.ValidateStruct(campaign)
