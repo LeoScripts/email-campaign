@@ -97,3 +97,9 @@ func Test_NewCampaign_CreatedOn_MusTStatusStartWithPending(t *testing.T) {
 
 	assert.Equal(Pending, campaign.Status)
 }
+
+// func test_GetCampaign_by_id(t *testing.T){
+// 	assert := assert.New(t)
+
+// 	id:
+// }
