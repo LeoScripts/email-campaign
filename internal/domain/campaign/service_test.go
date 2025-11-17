@@ -95,7 +95,9 @@ func Test_GetByID_ReturnCampaig(t *testing.T) {
 	assert := assert.New(t)
 	campaign, _ := NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails)
 	repositoryMock := new(repositoryMock)
-	repositoryMock.On("GetByID", mock.Anything).Return(campaign, nil)
+	repositoryMock.On("GetByID", mock.MatchedBy(func(id string) bool {
+		return id == campaign.ID
+	})).Return(campaign, nil)
 	service.Repository = repositoryMock
 
 	campaignReturned, _ := service.GetByID(campaign.ID)
