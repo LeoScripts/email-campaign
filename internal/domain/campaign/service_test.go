@@ -25,8 +25,8 @@ func (r *repositoryMock) Get() ([]Campaign, error) {
 }
 
 func (r *repositoryMock) GetByID(id string) (*Campaign, error) {
-	// args := r.Called(campaign)
-	return &Campaign{}, nil
+	args := r.Called(id)
+	return args.Get(0).(*Campaign), args.Error(1)
 }
 
 var (
@@ -89,4 +89,19 @@ func Test_Create_ValidateRepositorySave(t *testing.T) {
 	_, err := service.Create(newCampaign)
 
 	assert.True(errors.Is(internalerrors.ErrInternal, err))
+}
+
+func Test_GetByID_ReturnCampaig(t *testing.T) {
+	assert := assert.New(t)
+	campaign, _ := NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails)
+	repositoryMock := new(repositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(campaign, nil)
+	service.Repository = repositoryMock
+
+	campaignReturned, _ := service.GetByID(campaign.ID)
+
+	assert.Equal(campaign.ID, campaignReturned.ID)
+	assert.Equal(campaign.Name, campaignReturned.Name)
+	assert.Equal(campaign.Content, campaignReturned.Content)
+	assert.Equal(campaign.Status, campaignReturned.Status)
 }
