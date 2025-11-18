@@ -1,14 +1,8 @@
 package endpoints
 
-import (
-	"net/http"
-)
+import "net/http"
 
 func (h *Handler) CampaignGet(w http.ResponseWriter, r *http.Request) (interface{}, int, error) {
-	// campaigns, err := h.CampaignService.Repository.Get()
-	// return campaigns, http.StatusOK, err
-	//
-	// fazer depois
-	return nil, http.StatusOK, nil
-
+	campaign, err := h.CampaignService.Get()
+	return campaign, http.StatusOK, err
 }
