@@ -8,6 +8,7 @@ import (
 type Service interface {
 	Create(newCampaign contract.NewCampaign) (string, error)
 	Get() (*[]contract.NewCampaignResponse, error)
+	GetByID(id string) (*contract.NewCampaignResponse, error)
 }
 
 type ServiceImp struct {
@@ -31,6 +32,19 @@ func (s *ServiceImp) Create(newCampaign contract.NewCampaign) (string, error) {
 	return campaign.ID, nil
 }
 
+func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
+	campaign, err := s.Repository.GetByID(id)
+	if err != nil {
+		return nil, internalerrors.ErrInternal
+	}
+	return &contract.NewCampaignResponse{
+		ID:      campaign.ID,
+		Name:    campaign.Name,
+		Content: campaign.Content,
+		Status:  campaign.Status,
+	}, nil
+}
+
 func (s *ServiceImp) Get() (*[]contract.NewCampaignResponse, error) {
 	var campaigns []contract.NewCampaignResponse
 	campaignsRepository, err := s.Repository.Get()
@@ -46,5 +60,6 @@ func (s *ServiceImp) Get() (*[]contract.NewCampaignResponse, error) {
 			Status:  c.Status,
 		})
 	}
+
 	return &campaigns, nil
 }
