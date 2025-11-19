@@ -17,9 +17,8 @@ func (r *CampaignServiceMock) Create(campaign contract.NewCampaign) (string, err
 }
 
 func (r *CampaignServiceMock) GetByID(id string) (*contract.NewCampaignResponse, error) {
-	// args := r.Called(campaign)
-	// return args.String(0), args.Error(1)
-	return &contract.NewCampaignResponse{}, nil
+	args := r.Called(id)
+	return args.Get(0).(*contract.NewCampaignResponse), args.Error(1)
 }
 
 func (r *CampaignServiceMock) Get() (*[]contract.NewCampaignResponse, error) {
