@@ -1,0 +1,29 @@
+package test
+
+import (
+	"email-campaign/internal/contract"
+
+	"github.com/stretchr/testify/mock"
+)
+
+// service mocado
+type CampaignServiceMock struct {
+	mock.Mock
+}
+
+func (r *CampaignServiceMock) Create(campaign contract.NewCampaign) (string, error) {
+	args := r.Called(campaign)
+	return args.String(0), args.Error(1)
+}
+
+func (r *CampaignServiceMock) GetByID(id string) (*contract.NewCampaignResponse, error) {
+	// args := r.Called(campaign)
+	// return args.String(0), args.Error(1)
+	return &contract.NewCampaignResponse{}, nil
+}
+
+func (r *CampaignServiceMock) Get() (*[]contract.NewCampaignResponse, error) {
+	// args := r.Called(campaign)
+	// return args.String(0), args.Error(1)
+	return &[]contract.NewCampaignResponse{}, nil
+}
