@@ -3,6 +3,7 @@ package endpoints
 import (
 	"email-campaign/internal/contract"
 	internalMock "email-campaign/internal/test"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 
@@ -31,4 +32,18 @@ func Test_CampaignsGetByID_should_return_campaign(t *testing.T) {
 	assert.Equal(http.StatusOK, status)
 	assert.Equal(campaign.ID, response.(*contract.NewCampaignResponse).ID)
 	assert.Equal(campaign.Name, response.(*contract.NewCampaignResponse).Name)
+}
+
+func Test_CampaignsGetByID_should_return_error_when_something_wrong(t *testing.T) {
+	assert := assert.New(t)
+	service := new(internalMock.CampaignServiceMock)
+	errExpected := errors.New("something wrong")
+	service.On("GetByID", mock.Anything).Return((*contract.NewCampaignResponse)(nil), errExpected)
+	handler := Handler{CampaignService: service}
+	req, _ := http.NewRequest("GET", "/", nil)
+	rr := httptest.NewRecorder()
+
+	_, _, err := handler.CampaignGetByID(rr, req)
+
+	assert.Equal(errExpected.Error(), err.Error())
 }
