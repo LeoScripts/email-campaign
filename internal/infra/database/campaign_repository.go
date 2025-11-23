@@ -2,30 +2,27 @@ package database
 
 import (
 	"email-campaign/internal/domain/campaign"
+
+	"gorm.io/gorm"
 )
 
 type CampaignRepository struct {
-	campaigns []campaign.Campaign
+	DB *gorm.DB
 }
 
 func (c *CampaignRepository) Save(campaign *campaign.Campaign) error {
-	c.campaigns = append(c.campaigns, *campaign)
-	return nil
+	tx := c.DB.Create(campaign) // o tx e o que valida se nossa requisição deu ou não certo
+	return tx.Error
 }
 
 func (c *CampaignRepository) Get() ([]campaign.Campaign, error) {
-	return c.campaigns, nil
+	var campaigns []campaign.Campaign
+	tx := c.DB.Find(&campaigns)
+	return campaigns, tx.Error
 }
 
 func (c *CampaignRepository) GetByID(id string) (*campaign.Campaign, error) {
-	var selectdCampaign campaign.Campaign
-	for _, c := range c.campaigns {
-		if c.ID == id {
-			selectdCampaign.ID = c.ID
-			selectdCampaign.Name = c.Name
-			selectdCampaign.Content = c.Content
-			selectdCampaign.Status = c.Status
-		}
-	}
-	return &selectdCampaign, nil
+	var selectedCampaign campaign.Campaign
+	tx := c.DB.First(&selectedCampaign, "id = ?", id) //para mais paramentros "id = ? and name = ?"
+	return &selectedCampaign, tx.Error
 }

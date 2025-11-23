@@ -20,8 +20,9 @@ func main() {
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 
+	db := database.NewPostgres() //instanciando nosso banco
 	campaignService := campaign.ServiceImp{
-		Repository: &database.CampaignRepository{},
+		Repository: &database.CampaignRepository{DB: db}, // injetando no repositorio
 	}
 
 	handler := endpoints.Handler{

@@ -1,6 +1,7 @@
 package database
 
 import (
+	"email-campaign/internal/domain/campaign"
 	"fmt"
 
 	"gorm.io/driver/postgres"
@@ -21,6 +22,11 @@ func NewPostgres() *gorm.DB {
 	if err != nil {
 		panic("fail databse")
 	}
+
+	// executando as migrations
+	db.AutoMigrate(&campaign.Campaign{}, &campaign.Contact{}) //somente dess forma fara os relacionamentos
+	//db.AutoMigrate(&campaign.Campaign{}) //tambem funcio mas nao traz relacionamentos
+	//db.AutoMigrate( &campaign.Contact{})
 
 	return db
 }
