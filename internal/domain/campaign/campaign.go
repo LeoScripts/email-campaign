@@ -8,9 +8,10 @@ import (
 )
 
 const (
-	Pending = "Pending"
-	Started = "Started"
-	Done    = "Done"
+	Pending  = "Pending"
+	Started  = "Started"
+	Done     = "Done"
+	Canceled = "Canceled"
 )
 
 type Contact struct {
@@ -26,6 +27,10 @@ type Campaign struct {
 	Content   string    `validate:"min=5,max=1024" gorm:"size:1024"`
 	Contacts  []Contact `validate:"min=1,dive"` //"dive" e para validar um struc dentro de outra
 	Status    string
+}
+
+func (c *Campaign) Cancel() {
+	c.Status = Canceled
 }
 
 func NewCampaign(name, content string, emails []string) (*Campaign, error) {

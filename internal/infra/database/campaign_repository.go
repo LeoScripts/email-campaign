@@ -11,7 +11,8 @@ type CampaignRepository struct {
 }
 
 func (c *CampaignRepository) Save(campaign *campaign.Campaign) error {
-	tx := c.DB.Create(campaign) // o tx e o que valida se nossa requisição deu ou não certo
+	// o save = se não tiver um primaryKey ele cria se existir ele atualiza
+	tx := c.DB.Save(campaign) // o tx e o que valida se nossa requisição deu ou não certo
 	return tx.Error
 }
 
