@@ -24,7 +24,7 @@ func (s *ServiceImp) Create(newCampaign contract.NewCampaign) (string, error) {
 		return "", err
 	}
 
-	err = s.Repository.Save(campaign)
+	err = s.Repository.Create(campaign)
 	// erro de infra nunca deve ser
 	// devolvido para o cliente
 	// apenas uma mensagem com fizemos aqui
@@ -78,7 +78,7 @@ func (s *ServiceImp) Cancel(id string) error {
 	}
 
 	campaign.Cancel()
-	err = s.Repository.Save(campaign)
+	err = s.Repository.Update(campaign)
 	if err != nil {
 		return internalerrors.ErrInternal
 	}

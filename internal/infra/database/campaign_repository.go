@@ -10,7 +10,12 @@ type CampaignRepository struct {
 	DB *gorm.DB
 }
 
-func (c *CampaignRepository) Save(campaign *campaign.Campaign) error {
+func (c *CampaignRepository) Create(campaign *campaign.Campaign) error {
+	tx := c.DB.Create(campaign) // o tx e o que valida se nossa requisição deu ou não certo
+	return tx.Error
+}
+
+func (c *CampaignRepository) Update(campaign *campaign.Campaign) error {
 	tx := c.DB.Save(campaign) // o tx e o que valida se nossa requisição deu ou não certo
 	return tx.Error
 }
