@@ -11,6 +11,7 @@ type Service interface {
 	Get() (*[]contract.NewCampaignResponse, error)
 	GetByID(id string) (*contract.NewCampaignResponse, error)
 	Cancel(id string) error
+	Delete(id string) error
 }
 
 type ServiceImp struct {
@@ -78,6 +79,24 @@ func (s *ServiceImp) Cancel(id string) error {
 
 	campaign.Cancel()
 	err = s.Repository.Save(campaign)
+	if err != nil {
+		return internalerrors.ErrInternal
+	}
+	return nil
+}
+
+func (s *ServiceImp) Delete(id string) error {
+	campaign, err := s.Repository.GetByID(id)
+	if err != nil {
+		return internalerrors.ErrInternal
+	}
+
+	if campaign.Status != Pending {
+		return errors.New("Campaign status invalid!")
+	}
+
+	campaign.Delete() // vem do campaign.go e um metodo
+	err = s.Repository.Delete(campaign)
 	if err != nil {
 		return internalerrors.ErrInternal
 	}

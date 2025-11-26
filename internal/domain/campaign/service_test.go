@@ -33,6 +33,11 @@ func (r *repositoryMock) GetByID(id string) (*Campaign, error) {
 	return args.Get(0).(*Campaign), nil
 }
 
+func (r *repositoryMock) Delete(campaign *Campaign) error {
+	args := r.Called(campaign)
+	return args.Error(0)
+}
+
 var (
 	newCampaign = contract.NewCampaign{
 		Name:    "teste y",
