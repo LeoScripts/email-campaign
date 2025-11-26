@@ -38,7 +38,11 @@ func (s *ServiceImp) Create(newCampaign contract.NewCampaign) (string, error) {
 func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
 	campaign, err := s.Repository.GetByID(id)
 	if err != nil {
-		return nil, internalerrors.ErrInternal
+		return nil, internalerrors.ProcessErrorToReturn(err)
+	}
+
+	if campaign == nil {
+		return nil, nil
 	}
 	return &contract.NewCampaignResponse{
 		ID:                   campaign.ID,

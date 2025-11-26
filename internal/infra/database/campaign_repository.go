@@ -2,6 +2,7 @@ package database
 
 import (
 	"email-campaign/internal/domain/campaign"
+	"errors"
 
 	"gorm.io/gorm"
 )
@@ -33,6 +34,10 @@ func (c *CampaignRepository) GetByID(id string) (*campaign.Campaign, error) {
 	// Preload - não e perfomatico
 	// pois vai buscar todos os emais - e recomendado não usar
 	tx := c.DB.Preload("Contacts").First(&selectedCampaign, "id = ?", id) //para mais paramentros "id = ? and name = ?"
+	if errors.Is(tx.Error, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+
 	return &selectedCampaign, tx.Error
 }
 
