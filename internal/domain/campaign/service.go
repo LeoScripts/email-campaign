@@ -41,10 +41,11 @@ func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
 		return nil, internalerrors.ErrInternal
 	}
 	return &contract.NewCampaignResponse{
-		ID:      campaign.ID,
-		Name:    campaign.Name,
-		Content: campaign.Content,
-		Status:  campaign.Status,
+		ID:                   campaign.ID,
+		Name:                 campaign.Name,
+		Content:              campaign.Content,
+		Status:               campaign.Status,
+		AmountOfEmailsToSend: len(campaign.Contacts),
 	}, nil
 }
 

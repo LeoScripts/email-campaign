@@ -28,7 +28,11 @@ func (c *CampaignRepository) Get() ([]campaign.Campaign, error) {
 
 func (c *CampaignRepository) GetByID(id string) (*campaign.Campaign, error) {
 	var selectedCampaign campaign.Campaign
-	tx := c.DB.First(&selectedCampaign, "id = ?", id) //para mais paramentros "id = ? and name = ?"
+
+	// quantidade de contatos da campanha
+	// Preload - não e perfomatico
+	// pois vai buscar todos os emais - e recomendado não usar
+	tx := c.DB.Preload("Contacts").First(&selectedCampaign, "id = ?", id) //para mais paramentros "id = ? and name = ?"
 	return &selectedCampaign, tx.Error
 }
 
