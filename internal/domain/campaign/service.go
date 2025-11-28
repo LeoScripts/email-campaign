@@ -10,7 +10,6 @@ type Service interface {
 	Create(newCampaign contract.NewCampaign) (string, error)
 	Get() (*[]contract.NewCampaignResponse, error)
 	GetByID(id string) (*contract.NewCampaignResponse, error)
-	Cancel(id string) error
 	Delete(id string) error
 }
 
@@ -70,24 +69,6 @@ func (s *ServiceImp) Get() (*[]contract.NewCampaignResponse, error) {
 	}
 
 	return &campaigns, nil
-}
-
-func (s *ServiceImp) Cancel(id string) error {
-	campaign, err := s.Repository.GetByID(id)
-	if err != nil {
-		return internalerrors.ProcessErrorToReturn(err)
-	}
-
-	if campaign.Status != Pending {
-		return errors.New("Campaign status invalid!")
-	}
-
-	campaign.Cancel()
-	err = s.Repository.Update(campaign)
-	if err != nil {
-		return internalerrors.ErrInternal
-	}
-	return nil
 }
 
 func (s *ServiceImp) Delete(id string) error {
