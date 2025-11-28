@@ -93,7 +93,7 @@ func (s *ServiceImp) Cancel(id string) error {
 func (s *ServiceImp) Delete(id string) error {
 	campaign, err := s.Repository.GetByID(id)
 	if err != nil {
-		return internalerrors.ErrInternal
+		return internalerrors.ProcessErrorToReturn(err)
 	}
 
 	if campaign.Status != Pending {
