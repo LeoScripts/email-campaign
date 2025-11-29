@@ -27,10 +27,6 @@ func (r *CampaignServiceMock) Get() (*[]contract.NewCampaignResponse, error) {
 	return &[]contract.NewCampaignResponse{}, nil
 }
 
-func (r *CampaignServiceMock) Cancel(id string) error {
-	return nil
-}
-
 func (r *CampaignServiceMock) Delete(id string) error {
 	return nil
 }
