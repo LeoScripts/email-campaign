@@ -2,7 +2,7 @@ package endpoints
 
 import (
 	"email-campaign/internal/contract"
-	internalMock "email-campaign/internal/test"
+	internalMock "email-campaign/internal/test/mock_internal"
 	"errors"
 	"net/http"
 	"net/http/httptest"

@@ -1,4 +1,4 @@
-package test
+package mock_internal
 
 import (
 	"email-campaign/internal/contract"

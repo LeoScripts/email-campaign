@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"email-campaign/internal/contract"
-	internalMock "email-campaign/internal/test"
+	internalMock "email-campaign/internal/test/mock_internal"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
