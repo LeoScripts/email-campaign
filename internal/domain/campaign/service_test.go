@@ -10,6 +10,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
+	"gorm.io/gorm"
 )
 
 var (
@@ -101,4 +102,17 @@ func Test_GetByID_ReturnReturnErrorSomethingWrongExist(t *testing.T) {
 	_, err := service.GetByID(campaign.ID)
 
 	assert.Equal(internalerrors.ProcessErrorToReturn(err).Error(), err.Error())
+}
+
+func Test_Delete_ReturnRecordNotFound_when_campaign_does_not_exist(t *testing.T) {
+	assert := assert.New(t)
+	campaignIDInvalid := "ivalid_id"
+	repositoryMock := new(internal_mock.CampaignRepositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(nil, gorm.ErrRecordNotFound)
+	service.Repository = repositoryMock
+
+	err := service.Delete(campaignIDInvalid)
+
+	assert.Equal(err.Error(), gorm.ErrRecordNotFound.Error())
+
 }
