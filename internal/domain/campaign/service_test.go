@@ -127,5 +127,19 @@ func Test_Delete_ReturnStatusInvalid_when_campaign_has_status_not_equals_pending
 	err := service.Delete(campaign.ID)
 
 	assert.Equal("Campaign status invalid!", err.Error())
+}
 
+func Test_Delete_ReturnInternalError_when_delete_has_problem(t *testing.T) {
+	assert := assert.New(t)
+	campaignFound, _ := campaign.NewCampaign("Teste 1", "body !!!!", []string{"teste@teste.com.br"})
+	repositoryMock := new(internal_mock.CampaignRepositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(campaignFound, nil)
+	repositoryMock.On("Delete", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
+		return campaignFound == campaign
+	})).Return(errors.New("error to delete campaign"))
+	service.Repository = repositoryMock
+
+	err := service.Delete(campaignFound.ID)
+
+	assert.Equal(internalerrors.ErrInternal.Error(), err.Error())
 }
