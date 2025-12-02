@@ -143,3 +143,18 @@ func Test_Delete_ReturnInternalError_when_delete_has_problem(t *testing.T) {
 
 	assert.Equal(internalerrors.ErrInternal.Error(), err.Error())
 }
+
+func Test_Delete_ReturnNil_when_delete_has_success(t *testing.T) {
+	assert := assert.New(t)
+	campaignFound, _ := campaign.NewCampaign("Teste 1", "body !!!!", []string{"teste@teste.com.br"})
+	repositoryMock := new(internal_mock.CampaignRepositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(campaignFound, nil)
+	repositoryMock.On("Delete", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
+		return campaignFound == campaign
+	})).Return(nil)
+	service.Repository = repositoryMock
+
+	err := service.Delete(campaignFound.ID)
+
+	assert.Nil(err)
+}
