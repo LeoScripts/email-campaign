@@ -77,7 +77,8 @@ func Test_Create_ValidateRepositorySave(t *testing.T) {
 
 func Test_GetByID_ReturnCampaig(t *testing.T) {
 	assert := assert.New(t)
-	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails)
+	//TODO: fix the arg createdBy
+	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, "")
 	repositoryMock := new(internal_mock.CampaignRepositoryMock)
 	repositoryMock.On("GetByID", mock.MatchedBy(func(id string) bool {
 		return id == campaign.ID
@@ -94,7 +95,8 @@ func Test_GetByID_ReturnCampaig(t *testing.T) {
 
 func Test_GetByID_ReturnReturnErrorSomethingWrongExist(t *testing.T) {
 	assert := assert.New(t)
-	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails)
+	//TODO: fix the arg createdBy
+	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, "")
 	repositoryMock := new(internal_mock.CampaignRepositoryMock)
 	repositoryMock.On("GetByID", mock.Anything).Return(nil, errors.New("Something wrong"))
 	service.Repository = repositoryMock
@@ -131,7 +133,8 @@ func Test_Delete_ReturnStatusInvalid_when_campaign_has_status_not_equals_pending
 
 func Test_Delete_ReturnInternalError_when_delete_has_problem(t *testing.T) {
 	assert := assert.New(t)
-	campaignFound, _ := campaign.NewCampaign("Teste 1", "body !!!!", []string{"teste@teste.com.br"})
+	//TODO: fix the arg createdBy
+	campaignFound, _ := campaign.NewCampaign("Teste 1", "body !!!!", []string{"teste@teste.com.br"}, "")
 	repositoryMock := new(internal_mock.CampaignRepositoryMock)
 	repositoryMock.On("GetByID", mock.Anything).Return(campaignFound, nil)
 	repositoryMock.On("Delete", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
@@ -146,7 +149,8 @@ func Test_Delete_ReturnInternalError_when_delete_has_problem(t *testing.T) {
 
 func Test_Delete_ReturnNil_when_delete_has_success(t *testing.T) {
 	assert := assert.New(t)
-	campaignFound, _ := campaign.NewCampaign("Teste 1", "body !!!!", []string{"teste@teste.com.br"})
+	//TODO: fix the arg createdBy
+	campaignFound, _ := campaign.NewCampaign("Teste 1", "body !!!!", []string{"teste@teste.com.br"}, "")
 	repositoryMock := new(internal_mock.CampaignRepositoryMock)
 	repositoryMock.On("GetByID", mock.Anything).Return(campaignFound, nil)
 	repositoryMock.On("Delete", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
