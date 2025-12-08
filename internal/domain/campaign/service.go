@@ -50,6 +50,7 @@ func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
 		Content:              campaign.Content,
 		Status:               campaign.Status,
 		AmountOfEmailsToSend: len(campaign.Contacts),
+		CreatedBy:            campaign.CreatedBy,
 	}, nil
 }
 

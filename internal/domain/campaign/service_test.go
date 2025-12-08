@@ -15,9 +15,10 @@ import (
 
 var (
 	newCampaign = contract.NewCampaign{
-		Name:    "teste y",
-		Content: "Body content",
-		Emails:  []string{"email1@mail.com", "email2@mail.com"},
+		Name:      "teste y",
+		Content:   "Body content",
+		Emails:    []string{"email1@mail.com", "email2@mail.com"},
+		CreatedBy: "teste@teste.com",
 	}
 
 	service = campaign.ServiceImp{}
@@ -75,10 +76,10 @@ func Test_Create_ValidateRepositorySave(t *testing.T) {
 	assert.True(errors.Is(internalerrors.ErrInternal, err))
 }
 
-func Test_GetByID_ReturnCampaig(t *testing.T) {
+func Test_GetByID_ReturnCampaign(t *testing.T) {
 	assert := assert.New(t)
 	//TODO: fix the arg createdBy
-	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, "")
+	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, newCampaign.CreatedBy)
 	repositoryMock := new(internal_mock.CampaignRepositoryMock)
 	repositoryMock.On("GetByID", mock.MatchedBy(func(id string) bool {
 		return id == campaign.ID
@@ -91,6 +92,7 @@ func Test_GetByID_ReturnCampaig(t *testing.T) {
 	assert.Equal(campaign.Name, campaignReturned.Name)
 	assert.Equal(campaign.Content, campaignReturned.Content)
 	assert.Equal(campaign.Status, campaignReturned.Status)
+	assert.Equal(campaign.CreatedBy, campaignReturned.CreatedBy)
 }
 
 func Test_GetByID_ReturnReturnErrorSomethingWrongExist(t *testing.T) {
