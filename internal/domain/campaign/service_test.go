@@ -98,7 +98,7 @@ func Test_GetByID_ReturnCampaign(t *testing.T) {
 func Test_GetByID_ReturnReturnErrorSomethingWrongExist(t *testing.T) {
 	assert := assert.New(t)
 	//TODO: fix the arg createdBy
-	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, "")
+	campaign, _ := campaign.NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, newCampaign.CreatedBy)
 	repositoryMock := new(internal_mock.CampaignRepositoryMock)
 	repositoryMock.On("GetByID", mock.Anything).Return(nil, errors.New("Something wrong"))
 	service.Repository = repositoryMock
