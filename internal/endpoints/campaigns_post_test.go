@@ -2,6 +2,7 @@ package endpoints
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -36,7 +37,9 @@ func test_campaignsPost_should_save_new(t *testing.T) {
 	json.NewEncoder(&buf).Encode(body)
 	req, _ := http.NewRequest("POST", "/", &buf)
 	rr := httptest.NewRecorder()
-
+	ctx := context.WithValue(req.Context(), "email", "teste@test.com.br")
+	req = req.WithContext(ctx)
+	rr = httptest.NewRecorder()
 	_, status, err := handler.CampaignPost(rr, req)
 
 	assert.Equal(http.StatusCreated, status)
