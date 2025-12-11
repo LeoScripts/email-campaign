@@ -17,8 +17,9 @@ import (
 
 // ------------
 
-func test_campaignsPost_should_save_new(t *testing.T) {
+func Test_campaignsPost_should_save_new(t *testing.T) {
 	assert := assert.New(t)
+	createdByExpected := "teste@teste.com"
 	body := contract.NewCampaign{
 		Name:    "testeeeeeee",
 		Content: "Hi enveryone",
@@ -26,7 +27,7 @@ func test_campaignsPost_should_save_new(t *testing.T) {
 	}
 	service := new(internalMock.CampaignServiceMock)
 	service.On("Create", mock.MatchedBy(func(request contract.NewCampaign) bool {
-		if request.Name == body.Name && request.Content == body.Content {
+		if request.Name == body.Name && request.Content == body.Content && request.CreatedBy == createdByExpected {
 			return true
 		}
 		return false
@@ -37,7 +38,7 @@ func test_campaignsPost_should_save_new(t *testing.T) {
 	json.NewEncoder(&buf).Encode(body)
 	req, _ := http.NewRequest("POST", "/", &buf)
 	rr := httptest.NewRecorder()
-	ctx := context.WithValue(req.Context(), "email", "teste@test.com.br")
+	ctx := context.WithValue(req.Context(), "email", createdByExpected)
 	req = req.WithContext(ctx)
 	rr = httptest.NewRecorder()
 	_, status, err := handler.CampaignPost(rr, req)
