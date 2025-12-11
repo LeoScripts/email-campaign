@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -49,4 +50,20 @@ func Test_campaignsPost_should_save_new(t *testing.T) {
 
 	assert.Equal(http.StatusCreated, status)
 	assert.Nil(err)
+}
+
+func Test_CamapaignPost_shold_inform_error_when_exit(t *testing.T) {
+	assert := assert.New(t)
+	body := contract.NewCampaign{
+		Name:    "teste",
+		Content: "Hi everyone",
+		Emails:  []string{"teste@test.com"},
+	}
+	service := new(internalMock.CampaignServiceMock)
+	service.On("Create", mock.Anything).Return("", fmt.Errorf("error"))
+	handler := Handler{CampaignService: service}
+	req, rr := setup(body, "teste@teste.com")
+
+	_, _, err := handler.CampaignPost(rr, req)
+	assert.NotNil(err)
 }
