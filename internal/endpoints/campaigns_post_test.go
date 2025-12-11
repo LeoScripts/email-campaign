@@ -15,7 +15,17 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-// ------------
+func setup(body contract.NewCampaign, createdByExpected string) (*http.Request, *httptest.ResponseRecorder) {
+	var buf bytes.Buffer
+	json.NewEncoder(&buf).Encode(body)
+	req, _ := http.NewRequest("POST", "/", &buf)
+	rr := httptest.NewRecorder()
+	ctx := context.WithValue(req.Context(), "email", createdByExpected)
+	req = req.WithContext(ctx)
+	rr = httptest.NewRecorder()
+
+	return req, rr
+}
 
 func Test_campaignsPost_should_save_new(t *testing.T) {
 	assert := assert.New(t)
@@ -34,13 +44,7 @@ func Test_campaignsPost_should_save_new(t *testing.T) {
 	})).Return("34xyaaaaaaa", nil)
 	handler := Handler{CampaignService: service}
 
-	var buf bytes.Buffer
-	json.NewEncoder(&buf).Encode(body)
-	req, _ := http.NewRequest("POST", "/", &buf)
-	rr := httptest.NewRecorder()
-	ctx := context.WithValue(req.Context(), "email", createdByExpected)
-	req = req.WithContext(ctx)
-	rr = httptest.NewRecorder()
+	req, rr := setup(body, createdByExpected)
 	_, status, err := handler.CampaignPost(rr, req)
 
 	assert.Equal(http.StatusCreated, status)
