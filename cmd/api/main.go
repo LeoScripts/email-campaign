@@ -4,14 +4,24 @@ import (
 	"email-campaign/internal/domain/campaign"
 	"email-campaign/internal/endpoints"
 	"email-campaign/internal/infra/database"
+	"fmt"
 	"log"
 	"net/http"
+	"os"
 
 	"github.com/go-chi/chi"
 	"github.com/go-chi/chi/middleware"
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	err := godotenv.Load(".env")
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
+
+	oi := os.Getenv("Teste")
+	fmt.Println(oi)
 	r := chi.NewRouter()
 
 	// middlewares indecado pelo chi

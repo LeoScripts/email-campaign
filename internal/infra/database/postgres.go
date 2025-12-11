@@ -3,19 +3,18 @@ package database
 import (
 	"email-campaign/internal/domain/campaign"
 	"fmt"
+	"os"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
 
-var (
-	user     = "postgres"
-	password = "123456"
-	dbname   = "email_campaign"
-	port     = "5432"
-)
-
 func NewPostgres() *gorm.DB {
+	user := os.Getenv("DB_USER")
+	password := os.Getenv("DB_PASSWORD")
+	dbname := os.Getenv("DB_NAME")
+	port := os.Getenv("DB_PORT")
+
 	dsn := fmt.Sprintf("host=localhost user=%s password=%s dbname=%s port=%s", user, password, dbname, port)
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 
