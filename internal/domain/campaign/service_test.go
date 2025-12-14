@@ -204,3 +204,21 @@ func Test_Start_should_send_mail(t *testing.T) {
 	service.Start(campaignSaved.ID)
 	assert.True(emailWasSent)
 }
+
+func Test_Start_ReturnError_when_func_SendMail_fail(t *testing.T) {
+	assert := assert.New(t)
+	campaignSaved := &campaign.Campaign{ID: "1", Status: campaign.Pending}
+	repositoryMock := new(internal_mock.CampaignRepositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(campaignSaved, nil)
+	service.Repository = repositoryMock
+
+	sendMail := func(campaign *campaign.Campaign) error {
+		return errors.New("error to send mail")
+	}
+
+	service.SendMail = sendMail
+
+	err := service.Start(campaignSaved.ID)
+
+	assert.Equal(internalerrors.ErrInternal.Error(), err.Error())
+}

@@ -102,6 +102,9 @@ func (s *ServiceImp) Start(id string) error {
 		return errors.New("Campaign status invalid")
 	}
 
-	s.SendMail(campaign) //passando a interface/contrato
+	err = s.SendMail(campaign) //passando a interface/contrato
+	if err != nil {
+		return internalerrors.ErrInternal
+	}
 	return nil
 }
