@@ -91,9 +91,13 @@ func (s *ServiceImp) Delete(id string) error {
 }
 
 func (s *ServiceImp) Start(id string) error {
-	_, err := s.Repository.GetByID(id)
+	campaign, err := s.Repository.GetByID(id)
 	if err != nil {
 		return internalerrors.ProcessErrorToReturn(err)
+	}
+
+	if campaign.Status != Pending {
+		return errors.New("Campaign status invalid")
 	}
 	return nil
 }
