@@ -222,3 +222,23 @@ func Test_Start_ReturnError_when_func_SendMail_fail(t *testing.T) {
 
 	assert.Equal(internalerrors.ErrInternal.Error(), err.Error())
 }
+
+func Test_Start_ReturnNil_when_update_to_done(t *testing.T) {
+	assert := assert.New(t)
+	campaignSaved := &campaign.Campaign{ID: "1", Status: campaign.Pending}
+	repositoryMock := new(internal_mock.CampaignRepositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(campaignSaved, nil)
+	repositoryMock.On("Update", mock.MatchedBy(func(campaignToUpdate *campaign.Campaign) bool {
+		return campaignSaved.ID == campaignToUpdate.ID && campaignToUpdate.Status == campaign.Done
+	})).Return(nil)
+	service.Repository = repositoryMock
+	sendMail := func(campaign *campaign.Campaign) error {
+		return nil
+	}
+
+	service.SendMail = sendMail
+
+	service.Start(campaignSaved.ID)
+
+	assert.Equal(campaign.Done, campaignSaved.Status)
+}

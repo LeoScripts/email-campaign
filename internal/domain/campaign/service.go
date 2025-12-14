@@ -93,16 +93,22 @@ func (s *ServiceImp) Delete(id string) error {
 }
 
 func (s *ServiceImp) Start(id string) error {
-	campaign, err := s.Repository.GetByID(id)
+	campaignSaved, err := s.Repository.GetByID(id)
 	if err != nil {
 		return internalerrors.ProcessErrorToReturn(err)
 	}
 
-	if campaign.Status != Pending {
+	if campaignSaved.Status != Pending {
 		return errors.New("Campaign status invalid")
 	}
 
-	err = s.SendMail(campaign) //passando a interface/contrato
+	err = s.SendMail(campaignSaved) //passando a interface/contrato
+	if err != nil {
+		return internalerrors.ErrInternal
+	}
+
+	campaignSaved.Done()
+	err = s.Repository.Update(campaignSaved)
 	if err != nil {
 		return internalerrors.ErrInternal
 	}
