@@ -184,3 +184,23 @@ func Test_Start_ReturnStatusInvalid_when_campaign_has_status_not_equals_pending(
 
 	assert.Equal("Campaign status invalid", err.Error())
 }
+
+func Test_Start_should_send_mail(t *testing.T) {
+	assert := assert.New(t)
+	campaignSaved := &campaign.Campaign{ID: "1", Status: campaign.Pending}
+	repositoryMock := new(internal_mock.CampaignRepositoryMock)
+	repositoryMock.On("GetByID", mock.Anything).Return(campaignSaved, nil)
+	service.Repository = repositoryMock
+	emailWasSent := false
+
+	//mock da funcção sendEmail
+	sendMail := func(campaign *campaign.Campaign) error {
+		if campaign.ID == campaignSaved.ID {
+			emailWasSent = true
+		}
+		return nil
+	}
+	service.SendMail = sendMail
+	service.Start(campaignSaved.ID)
+	assert.True(emailWasSent)
+}

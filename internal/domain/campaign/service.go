@@ -15,6 +15,8 @@ type Service interface {
 
 type ServiceImp struct {
 	Repository Repository
+	//facilita nos testes
+	SendMail func(campaign *Campaign) error //essa "função de campo" tem essa assinatura // e um contrato
 }
 
 func (s *ServiceImp) Create(newCampaign contract.NewCampaign) (string, error) {
@@ -99,5 +101,7 @@ func (s *ServiceImp) Start(id string) error {
 	if campaign.Status != Pending {
 		return errors.New("Campaign status invalid")
 	}
+
+	s.SendMail(campaign) //passando a interface/contrato
 	return nil
 }
