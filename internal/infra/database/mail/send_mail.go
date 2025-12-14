@@ -1,6 +1,7 @@
 package mail
 
 import (
+	"email-campaign/internal/domain/campaign"
 	"os"
 	"strconv"
 	"strings"
@@ -9,7 +10,7 @@ import (
 	"gopkg.in/gomail.v2"
 )
 
-func SendMail() error {
+func SendMail(campaign *campaign.Campaign) error {
 
 	host := os.Getenv("EMAIL_SMTP")
 	port, _ := strconv.Atoi(os.Getenv("EMAIL_PORT"))
@@ -18,20 +19,20 @@ func SendMail() error {
 
 	domain := strings.Split(user, "@")[1]
 
-	to := []string{
-		"atendimento@leoscripts.com",
-		"leandroguitarjesus89@gmail.com",
+	var emails []string
+	for _, contact := range campaign.Contacts {
+		emails = append(emails, contact.Email)
 	}
 
 	m := gomail.NewMessage()
 	m.SetHeader("From", "Atendimento <"+user+">")
-	m.SetHeader("To", to...)
-	m.SetHeader("Subject", "Teste SMTP Umbler")
+	m.SetHeader("To", emails...)
+	m.SetHeader("Subject", campaign.Name)
 	m.SetHeader("Date", time.Now().Format(time.RFC1123Z))
 	m.SetHeader("Message-ID", "<"+time.Now().Format("20060102150405")+"@"+domain+">")
 
 	// m.SetBody("text/html", "Olá <b>Leandro</b>")
-	m.SetBody("text/html", "Olá <b>Leandro</b>")
+	m.SetBody("text/html", campaign.Content)
 
 	d := gomail.NewDialer(host, port, user, password)
 	d.SSL = false // porta 587 usa STARTTLS
