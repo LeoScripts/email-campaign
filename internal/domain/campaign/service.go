@@ -11,6 +11,7 @@ type Service interface {
 	Get() (*[]contract.NewCampaignResponse, error)
 	GetByID(id string) (*contract.NewCampaignResponse, error)
 	Delete(id string) error
+	Start(id string) error
 }
 
 type ServiceImp struct {

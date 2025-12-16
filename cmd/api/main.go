@@ -4,10 +4,9 @@ import (
 	"email-campaign/internal/domain/campaign"
 	"email-campaign/internal/endpoints"
 	"email-campaign/internal/infra/database"
-	"fmt"
+	"email-campaign/internal/infra/database/mail"
 	"log"
 	"net/http"
-	"os"
 
 	"github.com/go-chi/chi"
 	"github.com/go-chi/chi/middleware"
@@ -20,8 +19,6 @@ func main() {
 		log.Fatal("Error loading .env file")
 	}
 
-	oi := os.Getenv("Teste")
-	fmt.Println(oi)
 	r := chi.NewRouter()
 
 	// middlewares indecado pelo chi
@@ -33,6 +30,7 @@ func main() {
 	db := database.NewPostgres() //instanciando nosso banco
 	campaignService := campaign.ServiceImp{
 		Repository: &database.CampaignRepository{DB: db}, // injetando no repositorio
+		SendMail:   mail.SendMail,
 	}
 
 	handler := endpoints.Handler{
@@ -49,6 +47,7 @@ func main() {
 		r.Get("/", endpoints.HandlerError(handler.CampaignGet))
 		r.Get("/{id}", endpoints.HandlerError(handler.CampaignGetByID))
 		r.Delete("/delete/{id}", endpoints.HandlerError(handler.CampaignDelete))
+		r.Patch("/start/{id}", endpoints.HandlerError(handler.CampaignStart))
 	})
 
 	if err := http.ListenAndServe(":7777", r); err != nil {
