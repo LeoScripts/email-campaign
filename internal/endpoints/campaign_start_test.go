@@ -13,7 +13,6 @@ import (
 
 func Test_CampaignsStart_200(t *testing.T) {
 	setup()
-	assert := assert.New(t)
 	campaignId := "xpto"
 	service.On("Start", mock.MatchedBy(func(id string) bool {
 		return id == campaignId
@@ -22,8 +21,8 @@ func Test_CampaignsStart_200(t *testing.T) {
 	req = addParameter(req, "id", campaignId)
 	_, status, err := handler.CampaignStart(rr, req)
 
-	assert.Equal(200, status)
-	assert.Nil(err)
+	assert.Equal(t, 200, status)
+	assert.Nil(t, err)
 }
 
 func Test_CampaignStart_Errr(t *testing.T) {
