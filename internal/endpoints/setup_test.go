@@ -1,8 +1,10 @@
 package endpoints
 
 import (
+	"bytes"
 	"context"
 	"email-campaign/internal/test/mock_internal"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 
@@ -19,8 +21,12 @@ func setup() {
 	handler.CampaignService = service
 }
 
-func newReqAndRecord(method, url string) (*http.Request, *httptest.ResponseRecorder) {
-	req, _ := http.NewRequest("PATCH", "/", nil)
+func newHttpTest(method, url string, body any) (*http.Request, *httptest.ResponseRecorder) {
+	var buf bytes.Buffer
+	if body != nil {
+		json.NewEncoder(&buf).Encode(body)
+	}
+	req, _ := http.NewRequest("PATCH", "/", &buf)
 	// sem a função add Paramenter
 	// chiContext := chi.NewRouteContext()
 	// chiContext.URLParams.Add("id", campaignId)

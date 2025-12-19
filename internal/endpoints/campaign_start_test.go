@@ -14,7 +14,7 @@ func Test_CampaignsStart_200(t *testing.T) {
 	service.On("Start", mock.MatchedBy(func(id string) bool {
 		return id == campaignId
 	})).Return(nil)
-	req, rr := newReqAndRecord("PATCH", "/")
+	req, rr := newHttpTest("PATCH", "/", nil)
 	req = addParameter(req, "id", campaignId)
 	_, status, err := handler.CampaignStart(rr, req)
 
@@ -27,7 +27,7 @@ func Test_CampaignStart_Errr(t *testing.T) {
 	errExpected := errors.New("something wrong")
 	service.On("Start", mock.Anything).Return(errExpected)
 	handler := Handler{CampaignService: service}
-	req, rr := newReqAndRecord("PATCH", "/")
+	req, rr := newHttpTest("PATCH", "/", nil)
 
 	_, _, err := handler.CampaignStart(rr, req)
 
