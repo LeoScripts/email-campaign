@@ -1,10 +1,7 @@
 package endpoints
 
 import (
-	"email-campaign/internal/test/mock_internal"
 	"errors"
-	"net/http"
-	"net/http/httptest"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -26,15 +23,13 @@ func Test_CampaignsStart_200(t *testing.T) {
 }
 
 func Test_CampaignStart_Errr(t *testing.T) {
-	assert := assert.New(t)
-	service := new(mock_internal.CampaignServiceMock)
+	setup()
 	errExpected := errors.New("something wrong")
 	service.On("Start", mock.Anything).Return(errExpected)
 	handler := Handler{CampaignService: service}
-	req, _ := http.NewRequest("PATCH", "/", nil)
-	rr := httptest.NewRecorder()
+	req, rr := newReqAndRecord("PATCH", "/")
 
 	_, _, err := handler.CampaignStart(rr, req)
 
-	assert.Equal(errExpected, err)
+	assert.Equal(t, errExpected, err)
 }
