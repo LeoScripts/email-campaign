@@ -1,6 +1,7 @@
 package endpoints
 
 import (
+	"fmt"
 	"net/http"
 	"testing"
 
@@ -44,18 +45,19 @@ func Test_campaignsPost_should_save_new(t *testing.T) {
 	assert.Nil(t, err)
 }
 
-// func Test_CamapaignPost_shold_inform_error_when_exit(t *testing.T) {
-// 	assert := assert.New(t)
-// 	body := contract.NewCampaign{
-// 		Name:    "teste",
-// 		Content: "Hi everyone",
-// 		Emails:  []string{"teste@test.com"},
-// 	}
-// 	service := new(internalMock.CampaignServiceMock)
-// 	service.On("Create", mock.Anything).Return("", fmt.Errorf("error"))
-// 	handler := Handler{CampaignService: service}
-// 	req, rr := setup2(body, "teste@teste.com")
+func Test_CamapaignPost_shold_inform_error_when_exit(t *testing.T) {
+	setup()
+	createdByExpected := "teste@teste.com"
+	body := contract.NewCampaign{
+		Name:    "teste",
+		Content: "Hi everyone",
+		Emails:  []string{"teste@test.com"},
+	}
+	service.On("Create", mock.Anything).Return("", fmt.Errorf("error"))
+	handler := Handler{CampaignService: service}
+	req, rr := newHttpTest("POST", "/", body)
+	req = addContext(req, "email", createdByExpected)
 
-// 	_, _, err := handler.CampaignPost(rr, req)
-// 	assert.NotNil(err)
-// }
+	_, _, err := handler.CampaignPost(rr, req)
+	assert.NotNil(t, err)
+}
