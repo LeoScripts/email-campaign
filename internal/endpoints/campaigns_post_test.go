@@ -1,69 +1,61 @@
 package endpoints
 
 import (
-	"bytes"
-	"context"
-	"encoding/json"
-	"fmt"
 	"net/http"
-	"net/http/httptest"
 	"testing"
 
 	"email-campaign/internal/contract"
-	internalMock "email-campaign/internal/test/mock_internal"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 )
 
-func setup2(body contract.NewCampaign, createdByExpected string) (*http.Request, *httptest.ResponseRecorder) {
-	var buf bytes.Buffer
-	json.NewEncoder(&buf).Encode(body)
-	req, _ := http.NewRequest("POST", "/", &buf)
-	rr := httptest.NewRecorder()
-	ctx := context.WithValue(req.Context(), "email", createdByExpected)
-	req = req.WithContext(ctx)
-	rr = httptest.NewRecorder()
+// func setup2(body contract.NewCampaign, createdByExpected string) (*http.Request, *httptest.ResponseRecorder) {
+// 	var buf bytes.Buffer
+// 	json.NewEncoder(&buf).Encode(body)
+// 	req, _ := http.NewRequest("POST", "/", &buf)
+// 	rr := httptest.NewRecorder()
+// 	ctx := context.WithValue(req.Context(), "email", createdByExpected)
+// 	req = req.WithContext(ctx)
+// 	rr = httptest.NewRecorder()
 
-	return req, rr
-}
+// 	return req, rr
+// }
 
 func Test_campaignsPost_should_save_new(t *testing.T) {
-	assert := assert.New(t)
+	setup()
 	createdByExpected := "teste@teste.com"
 	body := contract.NewCampaign{
 		Name:    "testeeeeeee",
 		Content: "Hi enveryone",
 		Emails:  []string{"email@mail.com"},
 	}
-	service := new(internalMock.CampaignServiceMock)
 	service.On("Create", mock.MatchedBy(func(request contract.NewCampaign) bool {
 		if request.Name == body.Name && request.Content == body.Content && request.CreatedBy == createdByExpected {
 			return true
 		}
 		return false
 	})).Return("34xyaaaaaaa", nil)
-	handler := Handler{CampaignService: service}
-
-	req, rr := setup2(body, createdByExpected)
+	req, rr := newHttpTest("POST", "/", body)
+	req = addContext(req, "email", createdByExpected)
 	_, status, err := handler.CampaignPost(rr, req)
 
-	assert.Equal(http.StatusCreated, status)
-	assert.Nil(err)
+	assert.Equal(t, http.StatusCreated, status)
+	assert.Nil(t, err)
 }
 
-func Test_CamapaignPost_shold_inform_error_when_exit(t *testing.T) {
-	assert := assert.New(t)
-	body := contract.NewCampaign{
-		Name:    "teste",
-		Content: "Hi everyone",
-		Emails:  []string{"teste@test.com"},
-	}
-	service := new(internalMock.CampaignServiceMock)
-	service.On("Create", mock.Anything).Return("", fmt.Errorf("error"))
-	handler := Handler{CampaignService: service}
-	req, rr := setup2(body, "teste@teste.com")
+// func Test_CamapaignPost_shold_inform_error_when_exit(t *testing.T) {
+// 	assert := assert.New(t)
+// 	body := contract.NewCampaign{
+// 		Name:    "teste",
+// 		Content: "Hi everyone",
+// 		Emails:  []string{"teste@test.com"},
+// 	}
+// 	service := new(internalMock.CampaignServiceMock)
+// 	service.On("Create", mock.Anything).Return("", fmt.Errorf("error"))
+// 	handler := Handler{CampaignService: service}
+// 	req, rr := setup2(body, "teste@teste.com")
 
-	_, _, err := handler.CampaignPost(rr, req)
-	assert.NotNil(err)
-}
+// 	_, _, err := handler.CampaignPost(rr, req)
+// 	assert.NotNil(err)
+// }

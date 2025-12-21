@@ -42,3 +42,8 @@ func addParameter(req *http.Request, keyParameter, valueParameter string) *http.
 	chiContext.URLParams.Add(keyParameter, valueParameter)
 	return req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, chiContext))
 }
+
+func addContext(req *http.Request, keyParamenter, valueParameter string) *http.Request {
+	ctx := context.WithValue(req.Context(), keyParamenter, valueParameter)
+	return req.WithContext(ctx)
+}
