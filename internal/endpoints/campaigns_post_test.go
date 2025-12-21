@@ -11,26 +11,17 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-// func setup2(body contract.NewCampaign, createdByExpected string) (*http.Request, *httptest.ResponseRecorder) {
-// 	var buf bytes.Buffer
-// 	json.NewEncoder(&buf).Encode(body)
-// 	req, _ := http.NewRequest("POST", "/", &buf)
-// 	rr := httptest.NewRecorder()
-// 	ctx := context.WithValue(req.Context(), "email", createdByExpected)
-// 	req = req.WithContext(ctx)
-// 	rr = httptest.NewRecorder()
-
-// 	return req, rr
-// }
-
-func Test_campaignsPost_should_save_new(t *testing.T) {
-	setup()
-	createdByExpected := "teste@teste.com"
-	body := contract.NewCampaign{
+var (
+	createdByExpected = "teste@teste.com"
+	body              = contract.NewCampaign{
 		Name:    "testeeeeeee",
 		Content: "Hi enveryone",
 		Emails:  []string{"email@mail.com"},
 	}
+)
+
+func Test_campaignsPost_should_save_new(t *testing.T) {
+	setup()
 	service.On("Create", mock.MatchedBy(func(request contract.NewCampaign) bool {
 		if request.Name == body.Name && request.Content == body.Content && request.CreatedBy == createdByExpected {
 			return true
@@ -47,12 +38,6 @@ func Test_campaignsPost_should_save_new(t *testing.T) {
 
 func Test_CamapaignPost_shold_inform_error_when_exit(t *testing.T) {
 	setup()
-	createdByExpected := "teste@teste.com"
-	body := contract.NewCampaign{
-		Name:    "teste",
-		Content: "Hi everyone",
-		Emails:  []string{"teste@test.com"},
-	}
 	service.On("Create", mock.Anything).Return("", fmt.Errorf("error"))
 	handler := Handler{CampaignService: service}
 	req, rr := newHttpTest("POST", "/", body)
