@@ -47,3 +47,10 @@ func (c *CampaignRepository) Delete(campaign *campaign.Campaign) error {
 	tx := c.DB.Select("Contacts").Delete(campaign) //ele pega a primaryKey da struct e deleta , mas antes deleta os relacionamentos
 	return tx.Error
 }
+
+func (c *CampaignRepository) GetCampaignsToBeSent() ([]campaign.Campaign, error) {
+	var campaigns []campaign.Campaign
+	//consulta sql : select now() - updated_on, date_part('minute', now()::timestamp - updated_on::timestamp), * from campaigns = pega em numero absoluto e nao em horas
+	tx := c.DB.Preload("Contacts").Find(&campaigns, "status = ? and date_part('minute', now()::timestamp - updated_on::timestamp) >= ?", campaign.Started, 1) // ex; 1 = 1 minuto  - em produção colocar 20, 30 minutos e etc....
+	return campaigns, tx.Error
+}
