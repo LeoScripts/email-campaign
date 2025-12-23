@@ -93,6 +93,16 @@ func (s *ServiceImp) Delete(id string) error {
 	return nil
 }
 
+func (s *ServiceImp) SendEmailAndUpdateStatus(campaignSaved *Campaign) {
+	err := s.SendMail(campaignSaved) //passando a interface/contrato
+	if err != nil {
+		campaignSaved.Fail()
+	} else {
+		campaignSaved.Done()
+	}
+	s.Repository.Update(campaignSaved)
+}
+
 func (s *ServiceImp) Start(id string) error {
 	campaignSaved, err := s.getAndValidateStatusPending(id)
 	if err != nil {
@@ -100,15 +110,7 @@ func (s *ServiceImp) Start(id string) error {
 	}
 
 	// paralelizando tarefa (asyncrono)
-	go func() {
-		err = s.SendMail(campaignSaved) //passando a interface/contrato
-		if err != nil {
-			campaignSaved.Fail()
-		} else {
-			campaignSaved.Done()
-		}
-		s.Repository.Update(campaignSaved)
-	}()
+	go s.SendEmailAndUpdateStatus(campaignSaved)
 
 	campaignSaved.Started() //acontece primeiro
 	err = s.Repository.Update(campaignSaved)
