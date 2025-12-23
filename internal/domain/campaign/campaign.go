@@ -13,6 +13,7 @@ const (
 	Done     = "Done"
 	Canceled = "Canceled"
 	Deleted  = "Deleted"
+	Fail     = "Fail"
 )
 
 type Contact struct {
@@ -41,6 +42,16 @@ func (c *Campaign) Cancel() {
 
 func (c *Campaign) Delete() {
 	c.Status = Deleted
+}
+
+// TODO : unit tests
+func (c *Campaign) Started() {
+	c.Status = Started
+}
+
+// TODO : unit tests
+func (c *Campaign) Fail() {
+	c.Status = Fail
 }
 
 func NewCampaign(name, content string, emails []string, createdBy string) (*Campaign, error) {

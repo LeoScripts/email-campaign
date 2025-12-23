@@ -99,12 +99,18 @@ func (s *ServiceImp) Start(id string) error {
 		return err
 	}
 
-	err = s.SendMail(campaignSaved) //passando a interface/contrato
-	if err != nil {
-		return internalerrors.ErrInternal
-	}
+	// paralelizando tarefa (asyncrono)
+	go func() {
+		err = s.SendMail(campaignSaved) //passando a interface/contrato
+		if err != nil {
+			campaignSaved.Fail()
+		} else {
+			campaignSaved.Done()
+		}
+		s.Repository.Update(campaignSaved)
+	}()
 
-	campaignSaved.Done() //status started
+	campaignSaved.Started() //acontece primeiro
 	err = s.Repository.Update(campaignSaved)
 	if err != nil {
 		return internalerrors.ErrInternal
