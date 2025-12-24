@@ -50,7 +50,7 @@ func Test_Create_RequestIsNotValid_ErrInternal(t *testing.T) {
 	assert.False(t, errors.Is(internalerrors.ErrInternal, err))
 }
 
-func Test_Create_SaveCampaign(t *testing.T) {
+func Test_Create_RequestIsValid_ErrInternal(t *testing.T) {
 	setUp()
 	repositoryMock.On("Create", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
 		if campaign.Name != newCampaign.Name ||
