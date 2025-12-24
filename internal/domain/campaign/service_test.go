@@ -34,6 +34,10 @@ func setUp() {
 
 }
 
+func setUpGetByIdRepositoryBy(campaign *campaign.Campaign) {
+	repositoryMock.On("GetByID", mock.Anything).Return(campaign, nil)
+}
+
 func Test_Create_RequestIsValid_IdIsNotNil(t *testing.T) {
 	setUp()
 	repositoryMock.On("Create", mock.Anything).Return(nil)
@@ -99,16 +103,15 @@ func Test_Delete_ReturnRecordNotFound_when_campaign_does_not_exist(t *testing.T)
 	repositoryMock.On("GetByID", mock.Anything).Return(nil, gorm.ErrRecordNotFound)
 	err := service.Delete("invalid_campaign")
 	assert.Equal(t, err.Error(), gorm.ErrRecordNotFound.Error())
-
 }
 
-func Test_Delete_ReturnStatusInvalid_when_campaign_has_status_not_equals_pending(t *testing.T) {
+func Test_Delete_CampaignIsNotPending_Err(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
+	setUpGetByIdRepositoryBy(campaignStarted)
 	repositoryMock.On("GetByID", mock.Anything).Return(campaignStarted, nil)
 	err := service.Delete(campaignStarted.ID)
 
-	assert.Equal("Campaign status invalid!", err.Error())
+	assert.Equal(t, "Campaign status invalid!", err.Error())
 }
 
 func Test_Delete_ReturnInternalError_when_delete_has_problem(t *testing.T) {
