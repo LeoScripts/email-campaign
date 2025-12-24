@@ -114,16 +114,13 @@ func Test_Delete_CampaignIsNotPending_Err(t *testing.T) {
 	assert.Equal(t, "Campaign status invalid!", err.Error())
 }
 
-func Test_Delete_ReturnInternalError_when_delete_has_problem(t *testing.T) {
+func Test_Delete_ErrorOnRepository_ErrInternal(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
-	repositoryMock.On("GetByID", mock.Anything).Return(campaignPending, nil)
-	repositoryMock.On("Delete", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
-		return campaignPending == campaign
-	})).Return(errors.New("error to delete campaign"))
+	setUpGetByIdRepositoryBy(campaignPending)
+	repositoryMock.On("Delete", mock.Anything).Return(errors.New("error to delete campaign"))
 	err := service.Delete(campaignPending.ID)
 
-	assert.Equal(internalerrors.ErrInternal.Error(), err.Error())
+	assert.Equal(t, internalerrors.ErrInternal.Error(), err.Error())
 }
 
 func Test_Delete_ReturnNil_when_delete_has_success(t *testing.T) {
