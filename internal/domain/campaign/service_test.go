@@ -142,13 +142,13 @@ func Test_Start_CampaignWasNotFound_ErrRecordNotFound(t *testing.T) {
 	assert.Equal(t, err.Error(), gorm.ErrRecordNotFound.Error())
 }
 
-func Test_Start_ReturnStatusInvalid_when_campaign_has_status_not_equals_pending(t *testing.T) {
+func Test_Start_CampaignIsNotPending_Err(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
-	repositoryMock.On("GetByID", mock.Anything).Return(campaignStarted, nil)
+	setUpGetByIdRepositoryBy(campaignStarted)
+	service.Repository = repositoryMock
 	err := service.Start(campaignStarted.ID)
 
-	assert.Equal("Campaign status invalid", err.Error())
+	assert.Equal(t, "Campaign status invalid", err.Error())
 }
 
 func Test_Start_should_send_mail(t *testing.T) {
