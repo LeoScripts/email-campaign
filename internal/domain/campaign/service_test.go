@@ -65,13 +65,12 @@ func Test_Create_RequestIsValid_ErrInternal(t *testing.T) {
 	repositoryMock.AssertExpectations(t)
 }
 
-func Test_Create_ValidateRepositorySave(t *testing.T) {
+func Test_Create_ErrorOnRepository_ErrInternal(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
 	repositoryMock.On("Create", mock.Anything).Return(errors.New("error to save on database"))
 	_, err := service.Create(newCampaign)
 
-	assert.True(errors.Is(internalerrors.ErrInternal, err))
+	assert.True(t, errors.Is(internalerrors.ErrInternal, err))
 }
 
 func Test_GetByID_ReturnCampaign(t *testing.T) {
