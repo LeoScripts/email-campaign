@@ -96,11 +96,9 @@ func Test_GetByID_ErrorOnRepository_ErrInternal(t *testing.T) {
 
 func Test_Delete_ReturnRecordNotFound_when_campaign_does_not_exist(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
 	repositoryMock.On("GetByID", mock.Anything).Return(nil, gorm.ErrRecordNotFound)
-	err := service.Delete("ivalid_id")
-
-	assert.Equal(err.Error(), gorm.ErrRecordNotFound.Error())
+	err := service.Delete("invalid_campaign")
+	assert.Equal(t, err.Error(), gorm.ErrRecordNotFound.Error())
 
 }
 
