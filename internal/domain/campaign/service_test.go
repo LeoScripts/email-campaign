@@ -34,14 +34,12 @@ func setUp() {
 
 }
 
-func Test_Create_Campaign(t *testing.T) {
+func Test_Create_RequestIsValid_IdIsNotNil(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
 	repositoryMock.On("Create", mock.Anything).Return(nil)
 	id, err := service.Create(newCampaign)
-
-	assert.NotNil(id)
-	assert.Nil(err)
+	assert.NotNil(t, id)
+	assert.Nil(t, err)
 }
 
 func Test_Create_ValidateDomainError(t *testing.T) {
