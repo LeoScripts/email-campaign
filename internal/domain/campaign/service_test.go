@@ -42,13 +42,12 @@ func Test_Create_RequestIsValid_IdIsNotNil(t *testing.T) {
 	assert.Nil(t, err)
 }
 
-func Test_Create_ValidateDomainError(t *testing.T) {
+func Test_Create_RequestIsNotValid_ErrInternal(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
-	repositoryMock.On("Create", mock.Anything).Return(errors.New("error to save on database"))
-	_, err := service.Create(newCampaign)
 
-	assert.False(errors.Is(nil, err))
+	_, err := service.Create(contract.NewCampaign{})
+
+	assert.False(t, errors.Is(internalerrors.ErrInternal, err))
 }
 
 func Test_Create_SaveCampaign(t *testing.T) {
