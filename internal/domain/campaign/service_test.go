@@ -123,16 +123,15 @@ func Test_Delete_ErrorOnRepository_ErrInternal(t *testing.T) {
 	assert.Equal(t, internalerrors.ErrInternal.Error(), err.Error())
 }
 
-func Test_Delete_ReturnNil_when_delete_has_success(t *testing.T) {
+func Test_Delete_CampaignWasDeleted_Nil(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
-	repositoryMock.On("GetByID", mock.Anything).Return(campaignPending, nil)
+	setUpGetByIdRepositoryBy(campaignPending)
 	repositoryMock.On("Delete", mock.MatchedBy(func(campaign *campaign.Campaign) bool {
 		return campaignPending == campaign
 	})).Return(nil)
 	err := service.Delete(campaignPending.ID)
 
-	assert.Nil(err)
+	assert.Nil(t, err)
 }
 
 func Test_Start_ReturnRecordNotFound_when_campaign_does_not_exist(t *testing.T) {
