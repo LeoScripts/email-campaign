@@ -87,13 +87,11 @@ func Test_GetByID_CampaignExistis_CampaignSaved(t *testing.T) {
 	assert.Equal(t, campaignPending.CreatedBy, campaignReturned.CreatedBy)
 }
 
-func Test_GetByID_ReturnReturnErrorSomethingWrongExist(t *testing.T) {
+func Test_GetByID_ErrorOnRepository_ErrInternal(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
 	repositoryMock.On("GetByID", mock.Anything).Return(nil, errors.New("Something wrong"))
-	_, err := service.GetByID(campaignPending.ID)
-
-	assert.Equal(internalerrors.ProcessErrorToReturn(err).Error(), err.Error())
+	_, err := service.GetByID("invalid_campaign")
+	assert.Equal(t, internalerrors.ProcessErrorToReturn(err).Error(), err.Error())
 }
 
 func Test_Delete_ReturnRecordNotFound_when_campaign_does_not_exist(t *testing.T) {
