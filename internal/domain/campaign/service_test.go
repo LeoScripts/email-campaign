@@ -183,18 +183,14 @@ func Test_SendEmailAndUpdateStatus_WhenFail_StatusIsFail(t *testing.T) {
 	repositoryMock.AssertExpectations(t)
 }
 
-func Test_Start_ReturnNil_when_update_to_done(t *testing.T) {
+func Test_SendEmailAndUpdateStatus_WhenSuccess_StatusIsDone(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
-	repositoryMock.On("GetByID", mock.Anything).Return(campaignPending, nil)
+	setUpSendEmail(nil)
 	repositoryMock.On("Update", mock.MatchedBy(func(campaignToUpdate *campaign.Campaign) bool {
 		return campaignPending.ID == campaignToUpdate.ID && campaignToUpdate.Status == campaign.Done
 	})).Return(nil)
-	sendMail := func(campaign *campaign.Campaign) error {
-		return nil
-	}
-	service.SendMail = sendMail
-	service.Start(campaignPending.ID)
+	service.SendEmailAndUpdateStatus(campaignPending)
 
-	assert.Equal(campaign.Done, campaignPending.Status)
+	// assert.Equal(t, campaign.Done, campaignPending.Status) // outra possibilidade valida
+	repositoryMock.AssertExpectations(t)
 }
