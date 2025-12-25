@@ -94,7 +94,7 @@ func (s *ServiceImp) Delete(id string) error {
 }
 
 func (s *ServiceImp) SendEmailAndUpdateStatus(campaignSaved *Campaign) {
-	err := s.SendMail(campaignSaved) //passando a interface/contrato
+	err := s.SendMail(campaignSaved)
 	if err != nil {
 		campaignSaved.Fail()
 	} else {
@@ -110,7 +110,7 @@ func (s *ServiceImp) Start(id string) error {
 	}
 
 	// paralelizando tarefa (asyncrono)
-	go s.SendEmailAndUpdateStatus(campaignSaved)
+	// go s.SendEmailAndUpdateStatus(campaignSaved) // agora rodando no worker
 
 	campaignSaved.Started() //acontece primeiro
 	err = s.Repository.Update(campaignSaved)

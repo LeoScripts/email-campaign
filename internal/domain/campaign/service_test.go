@@ -38,6 +38,13 @@ func setUpGetByIdRepositoryBy(campaign *campaign.Campaign) {
 	repositoryMock.On("GetByID", mock.Anything).Return(campaign, nil)
 }
 
+func setUpSendEmail(err error) {
+	sendMail := func(campaign *campaign.Campaign) error {
+		return err
+	}
+	service.SendMail = sendMail
+}
+
 func Test_Create_RequestIsValid_IdIsNotNil(t *testing.T) {
 	setUp()
 	repositoryMock.On("Create", mock.Anything).Return(nil)
@@ -151,23 +158,17 @@ func Test_Start_CampaignIsNotPending_Err(t *testing.T) {
 	assert.Equal(t, "Campaign status invalid", err.Error())
 }
 
-func Test_Start_should_send_mail(t *testing.T) {
+func Test_Start_CampaignWasUpdated_StatusIsStarted(t *testing.T) {
 	setUp()
-	assert := assert.New(t)
-	repositoryMock.On("GetByID", mock.Anything).Return(campaignPending, nil)
-	repositoryMock.On("Update", mock.Anything).Return(nil)
-	emailWasSent := false
-	//mock da funcção sendEmail
-	sendMail := func(campaign *campaign.Campaign) error {
-		if campaign.ID == campaignPending.ID {
-			emailWasSent = true
-		}
-		return nil
-	}
-	service.SendMail = sendMail
+	setUpSendEmail(nil)
+	setUpGetByIdRepositoryBy(campaignPending)
+	repositoryMock.On("Update", mock.MatchedBy(func(campaignToUpdate *campaign.Campaign) bool {
+		return campaignPending.ID == campaignToUpdate.ID && campaignToUpdate.Status == campaign.Started
+	})).Return(nil)
+
 	service.Start(campaignPending.ID)
 
-	assert.True(emailWasSent)
+	assert.Equal(t, campaign.Started, campaignPending.Status)
 }
 
 func Test_Start_ReturnError_when_func_SendMail_fail(t *testing.T) {
