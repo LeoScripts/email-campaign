@@ -105,3 +105,11 @@ func Test_NewCampaign_MustValidateCreatedBy(t *testing.T) {
 	_, err := NewCampaign(name, content, contacts, "")
 	assert.Equal("createdby is invalid", err.Error())
 }
+
+func Test_Done_ChangeStatus(t *testing.T) {
+	assert := assert.New(t)
+	campaign, _ := NewCampaign(name, content, contacts, createdBy)
+	campaign.Done()
+	assert.Equal(Done, campaign.Status)
+
+}
