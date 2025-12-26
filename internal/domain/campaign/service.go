@@ -1,15 +1,14 @@
 package campaign
 
 import (
-	"email-campaign/internal/contract"
 	internalerrors "email-campaign/internal/internal-errors"
 	"errors"
 )
 
 type Service interface {
-	Create(newCampaign contract.NewCampaign) (string, error)
-	Get() (*[]contract.NewCampaignResponse, error)
-	GetByID(id string) (*contract.NewCampaignResponse, error)
+	Create(newCampaign NewCampaignRequest) (string, error)
+	Get() (*[]NewCampaignResponse, error)
+	GetByID(id string) (*NewCampaignResponse, error)
 	Delete(id string) error
 	Start(id string) error
 }
@@ -20,7 +19,7 @@ type ServiceImp struct {
 	SendMail func(campaign *Campaign) error //essa "função de campo" tem essa assinatura // e um contrato
 }
 
-func (s *ServiceImp) Create(newCampaign contract.NewCampaign) (string, error) {
+func (s *ServiceImp) Create(newCampaign NewCampaignRequest) (string, error) {
 	campaign, err := NewCampaign(newCampaign.Name, newCampaign.Content, newCampaign.Emails, newCampaign.CreatedBy)
 	if err != nil {
 		return "", err
@@ -37,7 +36,7 @@ func (s *ServiceImp) Create(newCampaign contract.NewCampaign) (string, error) {
 	return campaign.ID, nil
 }
 
-func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
+func (s *ServiceImp) GetByID(id string) (*NewCampaignResponse, error) {
 	campaign, err := s.Repository.GetByID(id)
 	if err != nil {
 		return nil, internalerrors.ProcessErrorToReturn(err)
@@ -46,7 +45,7 @@ func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
 	if campaign == nil {
 		return nil, nil
 	}
-	return &contract.NewCampaignResponse{
+	return &NewCampaignResponse{
 		ID:                   campaign.ID,
 		Name:                 campaign.Name,
 		Content:              campaign.Content,
@@ -56,15 +55,15 @@ func (s *ServiceImp) GetByID(id string) (*contract.NewCampaignResponse, error) {
 	}, nil
 }
 
-func (s *ServiceImp) Get() (*[]contract.NewCampaignResponse, error) {
-	var campaigns []contract.NewCampaignResponse
+func (s *ServiceImp) Get() (*[]NewCampaignResponse, error) {
+	var campaigns []NewCampaignResponse
 	campaignsRepository, err := s.Repository.Get()
 	if err != nil {
 		return nil, internalerrors.ErrInternal
 	}
 
 	for _, c := range campaignsRepository {
-		campaigns = append(campaigns, contract.NewCampaignResponse{
+		campaigns = append(campaigns, NewCampaignResponse{
 			ID:      c.ID,
 			Name:    c.Name,
 			Content: c.Content,

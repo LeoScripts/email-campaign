@@ -1,7 +1,6 @@
 package campaign_test
 
 import (
-	"email-campaign/internal/contract"
 	"email-campaign/internal/domain/campaign"
 	internalerrors "email-campaign/internal/internal-errors"
 	internal_mock "email-campaign/internal/test/mock_internal"
@@ -14,7 +13,7 @@ import (
 )
 
 var (
-	newCampaign = contract.NewCampaign{
+	newCampaign = campaign.NewCampaignRequest{
 		Name:      "teste y",
 		Content:   "Body content",
 		Emails:    []string{"email1@mail.com", "email2@mail.com"},
@@ -56,7 +55,7 @@ func Test_Create_RequestIsValid_IdIsNotNil(t *testing.T) {
 func Test_Create_RequestIsNotValid_ErrInternal(t *testing.T) {
 	setUp()
 
-	_, err := service.Create(contract.NewCampaign{})
+	_, err := service.Create(campaign.NewCampaignRequest{})
 
 	assert.False(t, errors.Is(internalerrors.ErrInternal, err))
 }

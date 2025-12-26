@@ -1,4 +1,4 @@
-package contract
+package campaign
 
 type NewCampaignResponse struct {
 	ID                   string

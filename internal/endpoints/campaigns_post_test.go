@@ -1,11 +1,10 @@
 package endpoints
 
 import (
+	"email-campaign/internal/domain/campaign"
 	"fmt"
 	"net/http"
 	"testing"
-
-	"email-campaign/internal/contract"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
@@ -13,7 +12,7 @@ import (
 
 var (
 	createdByExpected = "teste@teste.com"
-	body              = contract.NewCampaign{
+	body              = campaign.NewCampaignRequest{
 		Name:    "testeeeeeee",
 		Content: "Hi enveryone",
 		Emails:  []string{"email@mail.com"},
@@ -22,7 +21,7 @@ var (
 
 func Test_campaignsPost_should_save_new(t *testing.T) {
 	setup()
-	service.On("Create", mock.MatchedBy(func(request contract.NewCampaign) bool {
+	service.On("Create", mock.MatchedBy(func(request campaign.NewCampaignRequest) bool {
 		if request.Name == body.Name && request.Content == body.Content && request.CreatedBy == createdByExpected {
 			return true
 		}
