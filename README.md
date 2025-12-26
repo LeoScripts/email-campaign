@@ -35,3 +35,30 @@ docker run --name keycloak -p 8080:8080 -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMI
     - grant_type = client_credentials
     - username = NOME_DO_USUARIO preveamente cadastrado no keycloak
     - password = SUA SENHA SECRETA preveamente cadastrada na aba credentials do usuario
+    
+  
+## Run
+1. renomei seu arquivo `.env.example` para `.env` e adicione as informaçoes necessarias
+2. com seu `Keycloak e banco de dados` previamente configurados (usuario e etc...)
+2. suba a API com `go run cmd/api/main.go`
+4. suba o WORKER com `go run cmd/worker/main.go`
+
+5. acesse as rotas com os exemplos atravez do seu client http preferido com o exemplo abaixo
+
+[postman collection](./assets/postman/)
+
+
+## Unit Tests
+
+```sh
+# simple
+go test ./...
+
+# verbose
+go test -v ./...
+
+# coverage
+go test ./... -coverprofile=coverfile
+
+go tool cover -html="coverfile"
+```
