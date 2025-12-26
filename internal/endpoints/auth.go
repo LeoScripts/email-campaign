@@ -9,6 +9,10 @@ import (
 	"github.com/go-chi/render"
 )
 
+type ValidateTokenFunc func(token string, ctx context.Context) error //interface|contrato
+
+var ValidateToken ValidateTokenFunc = credential.ValidateToken //injetando o que queremos
+
 // o EndpointFunc vem do handler_error.go
 func Auth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -18,14 +22,12 @@ func Auth(next http.Handler) http.Handler {
 			render.JSON(w, r, map[string]string{"error": "request does not contain an authorization header"})
 			return
 		}
-
-		err := credential.ValidateToken(tokenString, r.Context())
+		err := ValidateToken(tokenString, r.Context())
 		if err != nil {
 			render.Status(r, http.StatusUnauthorized)
 			render.JSON(w, r, map[string]string{"error": "invalid token"})
 			return
 		}
-
 		// recebe token e função para validar a assinatura
 		token, _ := jwtgo.Parse(tokenString, nil)
 		claims := token.Claims.(jwtgo.MapClaims)
