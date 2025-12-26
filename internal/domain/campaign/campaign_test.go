@@ -133,3 +133,10 @@ func Test_Delete_ChangeStatus(t *testing.T) {
 	campaign.Delete()
 	assert.Equal(Deleted, campaign.Status)
 }
+
+func Test_Fail_ChangeStatus(t *testing.T) {
+	assert := assert.New(t)
+	campaign, _ := NewCampaign(name, content, contacts, createdBy)
+	campaign.Fail()
+	assert.Equal(Fail, campaign.Status)
+}
