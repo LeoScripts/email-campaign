@@ -9,11 +9,6 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-var (
-	validToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJlbWFpbCI6InRlc3RlQHRlc3RlLmNvbS5iciJ9.7D43sKoCSBVJBZ3RNAC6AhbBT1kI94Va9Qd5X9wIUAC"
-	validEmail = "teste@teste.com.br"
-)
-
 func Test_Auth_WhenAuthorizationIsMissing_ReturnError(t *testing.T) {
 	assert := assert.New(t)
 	nextHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -48,16 +43,17 @@ func Test_Auth_WhenAuthorizationIsInvalid_ReturnError(t *testing.T) {
 
 func Test_Auth_WhenAuthorizationIsValid_CallNextHandler(t *testing.T) {
 	assert := assert.New(t)
+	validEmail := "teste@teste.com.br"
 	var email string
 	nextHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		email = r.Context().Value("email").(string)
 	})
-	ValidateToken = func(token string, ctx context.Context) error {
-		return nil
+	ValidateToken = func(token string, ctx context.Context) (string, error) {
+		return validEmail, nil
 	}
 	handlerFunc := Auth(nextHandler)
 	req, _ := http.NewRequest("GET", "/", nil)
-	req.Header.Add("Authorization", validToken)
+	req.Header.Add("Authorization", "Bearer valid-token")
 	res := httptest.NewRecorder()
 
 	handlerFunc.ServeHTTP(res, req)

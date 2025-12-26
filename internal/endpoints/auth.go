@@ -5,11 +5,10 @@ import (
 	"email-campaign/internal/infra/credential"
 	"net/http"
 
-	jwtgo "github.com/dgrijalva/jwt-go"
 	"github.com/go-chi/render"
 )
 
-type ValidateTokenFunc func(token string, ctx context.Context) error //interface|contrato
+type ValidateTokenFunc func(token string, ctx context.Context) (string, error) //interface|contrato
 
 var ValidateToken ValidateTokenFunc = credential.ValidateToken //injetando o que queremos
 
@@ -22,16 +21,12 @@ func Auth(next http.Handler) http.Handler {
 			render.JSON(w, r, map[string]string{"error": "request does not contain an authorization header"})
 			return
 		}
-		err := ValidateToken(tokenString, r.Context())
+		email, err := ValidateToken(tokenString, r.Context())
 		if err != nil {
 			render.Status(r, http.StatusUnauthorized)
 			render.JSON(w, r, map[string]string{"error": "invalid token"})
 			return
 		}
-		// recebe token e função para validar a assinatura
-		token, _ := jwtgo.Parse(tokenString, nil)
-		claims := token.Claims.(jwtgo.MapClaims)
-		email := claims["email"]
 
 		//ctx da requisição, nome da variavel e valor
 		ctx := context.WithValue(r.Context(), "email", email)
