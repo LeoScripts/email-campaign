@@ -3,7 +3,7 @@ package main
 import (
 	"email-campaign/internal/domain/campaign"
 	"email-campaign/internal/infra/database"
-	"email-campaign/internal/infra/database/mail"
+	"email-campaign/internal/infra/mail"
 	"log"
 	"time"
 
