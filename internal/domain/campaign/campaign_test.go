@@ -111,5 +111,11 @@ func Test_Done_ChangeStatus(t *testing.T) {
 	campaign, _ := NewCampaign(name, content, contacts, createdBy)
 	campaign.Done()
 	assert.Equal(Done, campaign.Status)
+}
 
+func Test_Start_ChangeStatus(t *testing.T) {
+	assert := assert.New(t)
+	campaign, _ := NewCampaign(name, content, contacts, createdBy)
+	campaign.Started()
+	assert.Equal(Started, campaign.Status)
 }
