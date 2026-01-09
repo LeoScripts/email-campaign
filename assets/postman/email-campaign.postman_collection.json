@@ -1,381 +1,334 @@
 {
-	"info": {
-		"_postman_id": "aa5e8256-986c-4027-a5fd-058544226fdb",
-		"name": "email-campaign",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "49204479",
-		"_collection_link": "https://leandroguitarjesus89-6403499.postman.co/workspace/Leandro-Cavalcante's-Workspace~6a713aa9-3bb1-4c1e-837c-f1282b1950d1/collection/49204479-aa5e8256-986c-4027-a5fd-058544226fdb?action=share&source=collection_link&creator=49204479"
-	},
-	"item": [
-		{
-			"name": "user_authenticate",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"const response = pm.response.json();",
-							"",
-							"// salva como variável de environment",
-							"pm.environment.set(\"token\", response.access_token);",
-							"",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				},
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							""
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "urlencoded",
-					"urlencoded": [
-						{
-							"key": "client_id",
-							"value": "email_campaign",
-							"type": "text"
-						},
-						{
-							"key": "username",
-							"value": "leandro",
-							"type": "text"
-						},
-						{
-							"key": "password",
-							"value": "123456",
-							"type": "text"
-						},
-						{
-							"key": "grant_type",
-							"value": "password",
-							"type": "text"
-						}
-					]
-				},
-				"url": {
-					"raw": "localhost:8080/realms/profile/protocol/openid-connect/token",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"realms",
-						"profile",
-						"protocol",
-						"openid-connect",
-						"token"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "/",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "apikey",
-						"value": "leandro",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "{{baseUrl}}",
-					"host": [
-						"{{baseUrl}}"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "ping pong",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "{{baseUrl}}/ping",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"ping"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "campaign_post",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"const response = pm.response.json();",
-							"",
-							"// salva como variável de environment",
-							"pm.environment.set(\"campaignID\", response.id);"
-						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [
-					{
-						"key": "apikey",
-						"value": "leandro",
-						"type": "text"
-					},
-					{
-						"key": "client_id",
-						"value": "email_campaign",
-						"type": "text",
-						"disabled": true
-					},
-					{
-						"key": "client_secret",
-						"value": "J9mjZ76aq3NVvjPt384RoYNLA9TXWzfG",
-						"type": "text",
-						"disabled": true
-					},
-					{
-						"key": "grant_type",
-						"value": "client_credentials",
-						"type": "text",
-						"disabled": true
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"name\":\"teclado game3\",\n    \"content\":\"hello Leandro\",   \n    \"emails\":[\"leandroguitarjesus89@gmail.com\", \"atendimento@leoscripts.com\"]\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{baseUrl}}/campaigns",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"campaigns"
-					],
-					"query": [
-						{
-							"key": "client_id",
-							"value": "email_campaign",
-							"disabled": true
-						},
-						{
-							"key": "client_secret",
-							"value": "J9mjZ76aq3NVvjPt384RoYNLA9TXWzfG",
-							"disabled": true
-						},
-						{
-							"key": "grant_type",
-							"value": "client_credentials",
-							"disabled": true
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "campaign_get_all",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "apikey",
-						"value": "leandro",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "{{baseUrl}}/campaigns",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"campaigns"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "campaign_get_by_ID",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "apikey",
-						"value": "leandro",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "{{baseUrl}}/campaigns/{{campaignID}}",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"campaigns",
-						"{{campaignID}}"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "campaign_cancel",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "PATCH",
-				"header": [],
-				"url": {
-					"raw": "{{baseUrl}}/campaigns/cancel/d4j5fjsfnnb15t15cf0gsdf",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"campaigns",
-						"cancel",
-						"d4j5fjsfnnb15t15cf0gsdf"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "campaign_cancel Copy",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "{{baseUrl}}/campaigns/delete/{{campaignID}}",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"campaigns",
-						"delete",
-						"{{campaignID}}"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "start",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{token}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "PATCH",
-				"header": [],
-				"url": {
-					"raw": "{{baseUrl}}/campaigns/start/{{campaignID}}",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"campaigns",
-						"start",
-						"{{campaignID}}"
-					]
-				}
-			},
-			"response": []
-		}
-	]
+  "info": {
+    "_postman_id": "aa5e8256-986c-4027-a5fd-058544226fdb",
+    "name": "email-campaign",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49204479",
+    "_collection_link": "https://"
+  },
+  "item": [
+    {
+      "name": "user_authenticate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "// salva como variável de environment",
+              "pm.environment.set(\"token\", response.access_token);",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "client_id",
+              "value": "email_campaign",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "leandro",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "123456",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "localhost:8080/realms/profile/protocol/openid-connect/token",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["realms", "profile", "protocol", "openid-connect", "token"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "leandro",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ping pong",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ping",
+          "host": ["{{baseUrl}}"],
+          "path": ["ping"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "campaign_post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "// salva como variável de environment",
+              "pm.environment.set(\"campaignID\", response.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "leandro",
+            "type": "text"
+          },
+          {
+            "key": "client_id",
+            "value": "email_campaign",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "client_secret",
+            "value": "J9mjZ76aq3NVvjPt384RoYNLA9TXWzfG",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "grant_type",
+            "value": "client_credentials",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\":\"teclado game3\",\n    \"content\":\"hello Leandro\",   \n    \"emails\":[\"leandroteste@gmail.com\", \"atendimento@mail.com\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/campaigns",
+          "host": ["{{baseUrl}}"],
+          "path": ["campaigns"],
+          "query": [
+            {
+              "key": "client_id",
+              "value": "email_campaign",
+              "disabled": true
+            },
+            {
+              "key": "client_secret",
+              "value": "J9mjZ76aq3NVvjPt384RoYNLA9TXWzfG",
+              "disabled": true
+            },
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "campaign_get_all",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "leandro",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/campaigns",
+          "host": ["{{baseUrl}}"],
+          "path": ["campaigns"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "campaign_get_by_ID",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "leandro",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/campaigns/{{campaignID}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["campaigns", "{{campaignID}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "campaign_cancel",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/campaigns/cancel/d4j5fjsfnnb15t15cf0gsdf",
+          "host": ["{{baseUrl}}"],
+          "path": ["campaigns", "cancel", "d4j5fjsfnnb15t15cf0gsdf"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "campaign_cancel Copy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/campaigns/delete/{{campaignID}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["campaigns", "delete", "{{campaignID}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "start",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/campaigns/start/{{campaignID}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["campaigns", "start", "{{campaignID}}"]
+        }
+      },
+      "response": []
+    }
+  ]
 }
